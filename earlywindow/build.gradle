@@ -1,0 +1,87 @@
+plugins {
+    id 'java-library'
+    id "com.github.johnrengelman.shadow" version "8.1.1"
+}
+
+group = 'net.quepierts.endfieldpanorama.earlywindow'
+version = 2.1
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven {
+        name = 'Mojang'
+        url = 'https://libraries.minecraft.net'
+        content {
+            includeGroup 'com.mojang'
+        }
+    }
+    maven {
+        name = 'MinecraftForge'
+        url = 'https://maven.minecraftforge.net/'
+    }
+}
+
+def lwjglVersion = '3.3.1'
+
+dependencies {
+    compileOnly "org.projectlombok:lombok:1.18.30"
+    annotationProcessor "org.projectlombok:lombok:1.18.30"
+
+    compileOnly "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    
+    // FML Loader for ImmediateWindowProvider interface
+    compileOnly "net.minecraftforge:fmlloader:${minecraft_version}-${forge_version}"
+
+    compileOnly group: 'org.joml', name: 'joml', version: '1.10.5'
+
+    compileOnly group: 'org.lwjgl', name: 'lwjgl-glfw', version: lwjglVersion
+    compileOnly group: 'org.lwjgl', name: 'lwjgl-opengl', version: lwjglVersion
+    compileOnly group: 'org.lwjgl', name: 'lwjgl-stb', version: lwjglVersion
+    compileOnly group: 'org.lwjgl', name: 'lwjgl-jemalloc', version: lwjglVersion
+    compileOnly group: 'org.lwjgl', name: 'lwjgl-tinyfd', version: lwjglVersion
+
+    compileOnly group: 'net.sf.jopt-simple', name: 'jopt-simple', version: '5.0.4'
+
+    compileOnly group: "org.jetbrains", name: "annotations", version: "24.1.0"
+
+    // Gson for JSON parsing (included in Minecraft)
+    compileOnly 'com.google.code.gson:gson:2.10.1'
+    
+    // Guava (included in Minecraft)
+    compileOnly 'com.google.guava:guava:31.1-jre'
+    
+    // SLF4J (included in Minecraft)
+    compileOnly 'org.slf4j:slf4j-api:2.0.7'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks.named("jar", Jar).configure {
+    def name = 'EarlyWindow'
+    archiveClassifier.set("")
+    from(sourceSets.main.output)
+    from(rootProject.file('LICENSE')) {
+        rename { "${it}_${name}" }
+    }
+    manifest {
+        attributes(
+                'Specification-Title'     : name,
+                'Specification-Vendor'    : 'quepierts',
+                'Specification-Version'   : version,
+                'Implementation-Title'    : name,
+                'Implementation-Version'  : version,
+                'Implementation-Vendor'   : 'quepierts',
+                'Built-On-Java'           : "${System.getProperty('java.vm.version')} (${System.getProperty('java.vm.vendor')})",
+                'Built-On-Minecraft'      : minecraft_version
+        )
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

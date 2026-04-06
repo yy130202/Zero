@@ -1,0 +1,216 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 257949696 bytes for G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3552), pid=472, tid=2596
+#
+# JRE version:  (17.0.18+8) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (17.0.18+8-LTS-264, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: authserver.Main
+
+Host: AMD Ryzen 7 6800H with Radeon Graphics         , 16 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.6725)
+Time: Sun Mar 22 20:29:24 2026  Windows 11 , 64 bit Build 26100 (10.0.26100.6725) elapsed time: 1.212081 seconds (0d 0h 0m 1s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000002b8b0b2e0a0):  JavaThread "Unknown thread" [_thread_in_vm, id=2596, stack(0x000000bfd5a00000,0x000000bfd5b00000)]
+
+Stack: [0x000000bfd5a00000,0x000000bfd5b00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x67ea1a]
+V  [jvm.dll+0x7de97b]
+V  [jvm.dll+0x7e02be]
+V  [jvm.dll+0x7e0943]
+V  [jvm.dll+0x247a9f]
+V  [jvm.dll+0x67ba19]
+V  [jvm.dll+0x670782]
+V  [jvm.dll+0x306b70]
+V  [jvm.dll+0x306a12]
+V  [jvm.dll+0x30e1a6]
+V  [jvm.dll+0x35dcce]
+V  [jvm.dll+0x35defd]
+V  [jvm.dll+0x2ddc48]
+V  [jvm.dll+0x2deba8]
+V  [jvm.dll+0x7b19dd]
+V  [jvm.dll+0x36b901]
+V  [jvm.dll+0x790921]
+V  [jvm.dll+0x3f0ffb]
+V  [jvm.dll+0x3f2ad1]
+C  [jli.dll+0x5304]
+C  [ucrtbase.dll+0x37b0]
+C  [KERNEL32.DLL+0x2e8d7]
+C  [ntdll.dll+0x8c53c]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffbd468ba58, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x000002b8b0b97490 GCTaskThread "GC Thread#0" [stack: 0x000000bfd5b00000,0x000000bfd5c00000] [id=14364]
+  0x000002b8b0ba84f0 ConcurrentGCThread "G1 Main Marker" [stack: 0x000000bfd5c00000,0x000000bfd5d00000] [id=21888]
+  0x000002b8b0ba8f00 ConcurrentGCThread "G1 Conc#0" [stack: 0x000000bfd5d00000,0x000000bfd5e00000] [id=11480]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffbd3ebea07]
+
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x000002b8b0b28bd0] Heap_lock - owner thread: 0x000002b8b0b2e0a0
+
+Heap address: 0x000000070bc00000, size: 3908 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+<Empty>
+
+Heap:
+ garbage-first heap   total 0K, used 0K [0x000000070bc00000, 0x0000000800000000)
+  region size 2048K, 0 young (0K), 0 survivors (0K)
+
+[error occurred during error reporting (printing heap information), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffbd42a7549]
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Events (1 events):
+Event: 0.009 Loaded shared library C:\Program Files\Java\jdk-17.0.18\bin\java.dll
+
+
+Dynamic libraries:
+0x00007ff762ff0000 - 0x00007ff763000000 	C:\Program Files\Java\jdk-17.0.18\bin\java.exe
+0x00007ffc8d900000 - 0x00007ffc8db68000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffc8c880000 - 0x00007ffc8c949000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffc8b0b0000 - 0x00007ffc8b4a2000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffc8aa90000 - 0x00007ffc8abdb000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffc72120000 - 0x00007ffc72139000 	C:\Program Files\Java\jdk-17.0.18\bin\jli.dll
+0x00007ffc720b0000 - 0x00007ffc720ce000 	C:\Program Files\Java\jdk-17.0.18\bin\VCRUNTIME140.dll
+0x00007ffc8c080000 - 0x00007ffc8c134000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffc8c950000 - 0x00007ffc8c9f9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffc8ca00000 - 0x00007ffc8caa6000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffc8cef0000 - 0x00007ffc8d008000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffc8d540000 - 0x00007ffc8d705000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffc8b080000 - 0x00007ffc8b0a7000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffc89bf0000 - 0x00007ffc89e83000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.6899_none_3e0efeeae32e88c1\COMCTL32.dll
+0x00007ffc8c140000 - 0x00007ffc8c16b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffc8af50000 - 0x00007ffc8b07d000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffc8b4b0000 - 0x00007ffc8b553000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffc83140000 - 0x00007ffc8314b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffc8ce30000 - 0x00007ffc8ce5f000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffc746c0000 - 0x00007ffc746cc000 	C:\Program Files\Java\jdk-17.0.18\bin\vcruntime140_1.dll
+0x00007ffc29cc0000 - 0x00007ffc29d4d000 	C:\Program Files\Java\jdk-17.0.18\bin\msvcp140.dll
+0x00007ffbd3bd0000 - 0x00007ffbd47b4000 	C:\Program Files\Java\jdk-17.0.18\bin\server\jvm.dll
+0x00007ffc8d530000 - 0x00007ffc8d538000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ffc81d80000 - 0x00007ffc81db5000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffc74380000 - 0x00007ffc7438a000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ffc8ce70000 - 0x00007ffc8cee4000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffc88fc0000 - 0x00007ffc88fdb000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffc71570000 - 0x00007ffc7157a000 	C:\Program Files\Java\jdk-17.0.18\bin\jimage.dll
+0x00007ffc8a370000 - 0x00007ffc8a5b2000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffc8d010000 - 0x00007ffc8d38b000 	C:\WINDOWS\System32\combase.dll
+0x00007ffc8d760000 - 0x00007ffc8d837000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffc8a1f0000 - 0x00007ffc8a22c000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffc8abe0000 - 0x00007ffc8ac78000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffc6b760000 - 0x00007ffc6b786000 	C:\Program Files\Java\jdk-17.0.18\bin\java.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Java\jdk-17.0.18\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.6899_none_3e0efeeae32e88c1;C:\Program Files\Java\jdk-17.0.18\bin\server
+
+VM Arguments:
+java_command: authserver.Main
+java_class_path (initial): build\classes;lib\gson-2.10.1.jar;lib\Java-WebSocket-1.5.4.jar;lib\slf4j-api-2.0.7.jar;lib\slf4j-simple-2.0.7.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 12                                        {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 13                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 2097152                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 257949696                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 4097835008                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 2097152                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 7602480                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122027880                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122027880                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 4097835008                             {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                           {product lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Intel\Shared Libraries\redist\intel64\compiler;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;D:\Windows Kits\10\Windows Performance Toolkit\;E:\node\;C:\Users\sh\AppData\Roaming\npm;C:\Users\sh\AppData\Local\Microsoft\WindowsApps;E:\Microsoft VS Code\bin;C:\Users\sh\AppData\Roaming\npm
+USERNAME=sh
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.6725)
+OS uptime: 0 days 8:25 hours
+
+CPU: total 16 (initial active 16) (16 cores per cpu, 2 threads per core) family 25 model 68 stepping 1 microcode 0xa404102, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4a, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt
+
+Memory: 4k page, system-wide physical 15631M (1275M free)
+TotalPageFile size 34831M (AvailPageFile size 6M)
+current process WorkingSet (physical memory assigned to process): 13M, peak: 13M
+current process commit charge ("private bytes"): 71M, peak: 316M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (17.0.18+8-LTS-264) for windows-amd64 JRE (17.0.18+8-LTS-264), built on Dec 18 2025 09:51:58 by "mach5run" with MS VC++ 17.13 (VS2022)
+
+END.

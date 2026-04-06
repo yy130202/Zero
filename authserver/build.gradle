@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'authserver'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass = 'authserver.Main'
+}
+
+repositories {
+    maven { url 'https://maven.aliyun.com/repository/public/' }
+    maven { url 'https://maven.aliyun.com/repository/central/' }
+    mavenCentral()
+}
+
+dependencies {
+    // WebSocket
+    implementation 'org.java-websocket:Java-WebSocket:1.5.4'
+
+    // Gson for JSON
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+}
+
+tasks.named('jar') {
+    manifest {
+        attributes(
+            'Main-Class': 'authserver.Main'
+        )
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+task runServer(type: JavaExec) {
+    group = 'application'
+    description = 'Run the authentication server'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'authserver.Main'
+}

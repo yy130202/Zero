@@ -1,0 +1,155 @@
+=====================================
+      NanoVG 简明教程
+=====================================
+
+【初始化】
+----------------------------------
+private long vg = 0;
+
+// 创建上下文
+vg = NanoVGGL3.nvgCreate(NanoVGGL3.NVG_ANTIALIAS | NanoVGGL3.NVG_STENCIL_STROKES);
+
+// 开始帧
+NanoVG.nvgBeginFrame(vg, width, height, scale);
+
+// 你的绘制代码...
+
+// 结束帧
+NanoVG.nvgEndFrame(vg);
+
+// 销毁
+NanoVGGL3.nvgDelete(vg);
+
+
+【颜色】
+----------------------------------
+// 格式: ARGB (0xAARRGGBB)
+// AA=透明度, RR=红, GG=绿, BB=蓝
+
+0xFFFFFFFF  // 不透明白色
+0xFF5E9CFF  // 不透明蓝色
+0x80000000  // 半透明黑色
+0x00FFFFFF  // 完全透明
+
+// 创建颜色
+NVGColor color = NVGColor.create();
+NanoVG.nvgRGBA((byte)255, (byte)255, (byte)255, (byte)255, color);
+
+
+【画笔 - 矩形】
+----------------------------------
+// 圆角矩形
+NVGColor c = NVGColor.create();
+NanoVG.nvgBeginPath(vg);
+NanoVG.nvgRoundedRect(vg, x, y, w, h, radius);
+NanoVG.nvgFillColor(vg, rgba(color, c));
+NanoVG.nvgFill(vg);
+
+// 矩形边框
+NanoVG.nvgBeginPath(vg);
+NanoVG.nvgRoundedRect(vg, x, y, w, h, radius);
+NanoVG.nvgStrokeColor(vg, rgba(color, c));
+NanoVG.nvgStrokeWidth(vg, 1f);
+NanoVG.nvgStroke(vg);
+
+
+【画笔 - 圆形】
+----------------------------------
+NanoVG.nvgBeginPath(vg);
+NanoVG.nvgCircle(vg, cx, cy, radius);
+NanoVG.nvgFillColor(vg, color);
+NanoVG.nvgFill(vg);
+
+
+【画笔 - 线条】
+----------------------------------
+NanoVG.nvgBeginPath(vg);
+NanoVG.nvgMoveTo(vg, x1, y1);
+NanoVG.nvgLineTo(vg, x2, y2);
+NanoVG.nvgStrokeColor(vg, color);
+NanoVG.nvgStrokeWidth(vg, 1f);
+NanoVG.nvgStroke(vg);
+
+
+【画笔 - 文字】
+----------------------------------
+// 加载字体
+NanoVG.nvgCreateFontMem(vg, "font", buffer, 0);
+
+// 绘制文字
+NanoVG.nvgFontSize(vg, 16f);
+NanoVG.nvgFontFace(vg, "font");
+NanoVG.nvgFillColor(vg, color);
+NanoVG.nvgTextAlign(vg, NanoVG.NVG_ALIGN_LEFT | NanoVG.NVG_ALIGN_MIDDLE);
+NanoVG.nvgText(vg, x, y, "文字");
+
+// 对齐方式
+NanoVG.NVG_ALIGN_LEFT     // 左对齐
+NanoVG.NVG_ALIGN_CENTER   // 居中
+NanoVG.NVG_ALIGN_RIGHT    // 右对齐
+
+
+【剪裁】
+----------------------------------
+NanoVG.nvgSave(vg);
+NanoVG.nvgScissor(vg, x, y, w, h);
+// 绘制内容...
+NanoVG.nvgRestore(vg);
+
+
+【平移/缩放】
+----------------------------------
+NanoVG.nvgSave(vg);
+NanoVG.nvgTranslate(vg, dx, dy);  // 平移
+NanoVG.nvgScale(vg, sx, sy);      // 缩放
+// 绘制内容...
+NanoVG.nvgRestore(vg);
+
+
+【常用工具方法】
+----------------------------------
+// 创建颜色
+NVGColor rgba(int color, NVGColor c) {
+    int a = (color >> 24) & 0xFF;
+    int r = (color >> 16) & 0xFF;
+    int g = (color >> 8) & 0xFF;
+    int b = color & 0xFF;
+    return NanoVG.nvgRGBA((byte)r, (byte)g, (byte)b, (byte)a, c);
+}
+
+// 绘制圆角矩形
+void rect(float x, float y, float w, float h, float r, int color) {
+    NVGColor c = NVGColor.create();
+    NanoVG.nvgBeginPath(vg);
+    NanoVG.nvgRoundedRect(vg, x, y, w, h, r);
+    NanoVG.nvgFillColor(vg, rgba(color, c));
+    NanoVG.nvgFill(vg);
+}
+
+
+【渲染模板】
+----------------------------------
+@Override
+public void render(GuiGraphics g, int mx, int my, float delta) {
+    g.fill(0, 0, width, height, 0x64000000);  // 背景遮罩
+    
+    initNVG();
+    
+    int fbW = mc.getWindow().getWidth();
+    int fbH = mc.getWindow().getHeight();
+    double scale = mc.getWindow().getGuiScale();
+    
+    NanoVG.nvgBeginFrame(vg, fbW, fbH, (float)scale);
+    NanoVG.nvgScale(vg, (float)scale, (float)scale);
+    
+    // ===== 绘制 UI =====
+    rect(100, 100, 200, 80, 10, 0xE61A1A2E);
+    // ===================
+    
+    NanoVG.nvgEndFrame(vg);
+}
+
+
+=====================================
+           完成
+=====================================

@@ -1,0 +1,57 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.8/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+MixinGradle did not locate the diffplug APT plugin, skipping eclipse task configuration
+
+> Task :clean
+> Task :earlywindow:clean
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+> Task :updateVersion
+
+> Task :earlywindow:compileJava
+.\gradlew.bat : ע: D:\NavenBeta\earlywindow\src\main\java\net\quepierts\endfieldpanorama\earlywindow\render\shader\Shad
+erManager.javaʹ����δ�����򲻰�ȫ�Ĳ�����
+At line:1 char:72
++ ...  cd D:\NavenBeta; .\gradlew.bat clean jarJar --no-daemon 2>&1 | Out-F ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ע: D:\NavenBeta...����򲻰�ȫ�Ĳ�����:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ע: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+
+> Task :compileJava
+ע: SpongePowered MIXIN Annotation Processor Version=0.8.5 (MixinGradle Version=0.7)
+ע: Supported obfuscation types: ObfuscationServiceMCP supports [notch] ObfuscationServiceFG3 supports [searge]
+ע: Loading searge mappings from D:\NavenBeta\build\createMcpToSrg\output.tsrg
+ע: Writing refmap to D:\NavenBeta\build\tmp\compileJava\compileJava-refmap.json
+ע: Writing refmap to D:\NavenBeta\build\tmp\compileJava\compileJava-refmap.json
+ע: Writing searge composite mappings to D:\NavenBeta\build\tmp\compileJava\compileJava-mappings.tsrg
+ע: Writing refmap to D:\NavenBeta\build\tmp\compileJava\compileJava-refmap.json
+ע: Writing refmap to D:\NavenBeta\build\tmp\compileJava\compileJava-refmap.json
+ע: Writing searge composite mappings to D:\NavenBeta\build\tmp\compileJava\compileJava-mappings.tsrg
+ע: Writing refmap to D:\NavenBeta\build\tmp\compileJava\compileJava-refmap.json
+ע: Writing refmap to D:\NavenBeta\build\tmp\compileJava\compileJava-refmap.json
+ע: Writing searge composite mappings to D:\NavenBeta\build\tmp\compileJava\compileJava-mappings.tsrg
+ע: Writing refmap to D:\NavenBeta\build\tmp\compileJava\compileJava-refmap.json
+ע: Writing refmap to D:\NavenBeta\build\tmp\compileJava\compileJava-refmap.json
+ע: Writing searge composite mappings to D:\NavenBeta\build\tmp\compileJava\compileJava-mappings.tsrg
+D:\NavenBeta\src\main\java\net\quepierts\endfieldpanorama\forge\EndfieldPanorama.java:15: ����: [removal] FMLJavaModLoa
+dingContext �е� get() �ѹ�ʱ, �ұ��Ϊ��ɾ��
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                        ^
+ע: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+ע: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+ע: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+ע: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+1 ������
+
+> Task :addMixinsToJarJar
+> Task :processResources
+> Task :classes
+> Task :jarJar
+
+BUILD SUCCESSFUL in 50s
+11 actionable tasks: 11 executed

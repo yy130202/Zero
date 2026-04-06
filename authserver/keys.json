@@ -1,0 +1,26 @@
+[
+  {
+    "rawKey": "796A0051CFCA4BA482542DFB2C5FF582",
+    "encryptedKey": "7802e083ae1f4df90ccce707873b3bfe",
+    "type": "WEEK",
+    "used": false,
+    "useTime": 0,
+    "createTime": 1774503011256
+  },
+  {
+    "rawKey": "1AB11FE56000493F8C47A2DD395D639E",
+    "encryptedKey": "659e9dfc6dc5d7bcae337483e4d3908e",
+    "type": "PERMANENT",
+    "used": false,
+    "useTime": 0,
+    "createTime": 1774503059484
+  },
+  {
+    "rawKey": "F0E7B098B07841D38604FB95FED9CEA3",
+    "encryptedKey": "952cbeb862641f1aecab89e06cdde318",
+    "type": "MONTH",
+    "used": false,
+    "useTime": 0,
+    "createTime": 1774503040340
+  }
+]
